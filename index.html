@@ -32,34 +32,9 @@
             height: 50vh;
             max-height: 450px;
         }
-        
-        /* AI Chat Custom Scrollbar */
-        #ai-chat-messages::-webkit-scrollbar {
-            width: 6px;
-        }
-        #ai-chat-messages::-webkit-scrollbar-track {
-            background: #f1f5f9; 
-        }
-        #ai-chat-messages::-webkit-scrollbar-thumb {
-            background: #cbd5e1; 
-            border-radius: 10px;
-        }
-        #ai-chat-messages::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8; 
-        }
-        
-        .typing-dot {
-            animation: typing 1.4s infinite ease-in-out both;
-        }
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typing {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
     </style>
 </head>
-<body class="bg-slate-50 relative">
+<body class="bg-white">
 
     <div class="container mx-auto px-4 py-12 sm:py-20">
 
@@ -410,69 +385,6 @@
 
     </div>
 
-    <!-- ✨ AI Assistant Widget ✨ -->
-    <div id="ai-chat-widget" class="fixed bottom-6 left-6 md:bottom-8 md:left-8 z-50">
-        <!-- Chat Toggle Button -->
-        <button id="ai-chat-toggle" class="bg-violet-600 hover:bg-violet-700 text-white rounded-full py-2 px-2 pl-5 shadow-[0_10px_25px_-5px_rgba(124,58,237,0.5)] transition-transform hover:-translate-y-1 flex items-center gap-3">
-            <div class="relative flex-shrink-0">
-                <img src="https://media.licdn.com/dms/image/v2/C4D03AQG0VU25EO-8FQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1661938239470?e=1776297600&v=beta&t=kGKz1E2hxdEygJtpQTLNOYCOyKi6QLzN9SBY6Qyx3c0" alt="אורי רשטיק" class="w-10 h-10 rounded-full object-cover border-2 border-white/80 shadow-sm">
-                <div class="absolute -bottom-1 -right-1 bg-fuchsia-500 rounded-full p-0.5 border-2 border-violet-600">
-                    <i data-lucide="sparkles" class="w-3 h-3 text-white"></i>
-                </div>
-            </div>
-            <span class="font-bold text-sm sm:text-base">מה תרצה לשאול אותי על אורי?</span>
-        </button>
-
-        <!-- Chat Window Panel -->
-        <div id="ai-chat-panel" class="hidden absolute bottom-16 left-0 w-[340px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex-col h-[480px] max-h-[75vh] origin-bottom-left transition-all duration-300">
-            <!-- Header -->
-            <div class="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white p-4 flex justify-between items-center shadow-md z-10">
-                <div class="flex items-center gap-3">
-                    <div class="relative flex-shrink-0">
-                        <img src="https://media.licdn.com/dms/image/v2/C4D03AQG0VU25EO-8FQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1661938239470?e=1776297600&v=beta&t=kGKz1E2hxdEygJtpQTLNOYCOyKi6QLzN9SBY6Qyx3c0" alt="אורי" class="w-9 h-9 rounded-full border-2 border-white/50 object-cover shadow-sm">
-                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 border border-violet-600 rounded-full"></span>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-sm leading-tight">אורי רשטיק (AI)</h3>
-                        <p class="text-[10px] text-violet-100 opacity-90">מופעל ע"י טכנולוגיית Gemini</p>
-                    </div>
-                </div>
-                <button id="ai-chat-close" class="hover:bg-white/20 p-1.5 rounded-lg transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Messages Container -->
-            <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto bg-slate-50 flex flex-col gap-4 text-sm">
-                <!-- Welcome Message -->
-                <div class="flex flex-col gap-1 items-start">
-                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tr-sm p-3.5 text-slate-700 shadow-sm max-w-[90%]">
-                        שלום! ✨<br>אני העוזר החכם של אורי רשטיק.<br>
-                        אתה יכול לשאול אותי כל שאלה על הניסיון שלו בתור מנכ"ל אשכולות, שח"ם, התאחדות הסטודנטים, או על החזון שלו למכללת כנרת.
-                    </div>
-                    <span class="text-[10px] text-slate-400 mr-1">עכשיו</span>
-                </div>
-            </div>
-
-            <!-- Loading Indicator (Hidden initially) -->
-            <div id="ai-loading-indicator" class="hidden bg-slate-50 px-4 pb-3">
-                <div class="bg-slate-200/60 rounded-2xl rounded-tr-sm px-4 py-3 inline-flex items-center gap-1 shadow-sm">
-                    <div class="w-2 h-2 bg-violet-400 rounded-full typing-dot"></div>
-                    <div class="w-2 h-2 bg-violet-400 rounded-full typing-dot"></div>
-                    <div class="w-2 h-2 bg-violet-400 rounded-full typing-dot"></div>
-                </div>
-            </div>
-
-            <!-- Input Area -->
-            <form id="ai-chat-form" class="p-3 bg-white border-t border-slate-100 flex gap-2 items-center">
-                <input type="text" id="ai-chat-input" placeholder="הקלד שאלה כאן..." class="flex-1 border border-slate-200 bg-slate-50 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-violet-400 focus:bg-white focus:ring-2 focus:ring-violet-100 transition-all" autocomplete="off" required>
-                <button type="submit" id="ai-chat-submit" class="bg-violet-600 hover:bg-violet-700 text-white rounded-full w-10 h-10 flex-shrink-0 flex items-center justify-center transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
-                    <i data-lucide="send" class="w-4 h-4 rtl:scale-x-[-1]"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // --- Chart 1: Eshkolot Revenue ---
@@ -480,228 +392,201 @@
             const eshkolotRevGradient = eshkolotRevCtx.createLinearGradient(0, 0, 0, 400);
             eshkolotRevGradient.addColorStop(0, 'rgba(56, 189, 248, 0.5)');
             eshkolotRevGradient.addColorStop(1, 'rgba(56, 189, 248, 0)');
-            new Chart(eshkolotRevCtx, { type: 'line', data: { labels: ['2020', '2021', '2022', '2023', '2024', '2025 (Est)'], datasets: [{ data: [31.6, 36.4, 35.3, 37.2, 40.1, 46], fill: true, backgroundColor: eshkolotRevGradient, borderColor: '#0284c7', pointBackgroundColor: '#ffffff', pointBorderColor: '#0284c7', tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: "מגמת צמיחה בהכנסות", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } }, subtitle: { display: true, text: 'כניסה לתפקיד: מרץ 2021', font: { size: 14, family: 'Assistant' }, color: '#64748b', padding: { bottom: 20 } }, tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `הכנסות: ${c.parsed.y.toLocaleString()}M ILS` } }, }, scales: { y: { min: 30, title: { display: true, text: 'הכנסות (במיליוני ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'M' } }, x: { grid: { display: false } } } } });
+            
+            new Chart(eshkolotRevCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025 (Est)'],
+                    datasets: [{ data: [31.6, 36.4, 35.3, 37.2, 40.1, 46], fill: true, backgroundColor: eshkolotRevGradient, borderColor: '#0284c7', pointBackgroundColor: '#ffffff', pointBorderColor: '#0284c7', tension: 0.4 }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: "מגמת צמיחה בהכנסות", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } },
+                        subtitle: { display: true, text: 'כניסה לתפקיד: מרץ 2021', font: { size: 14, family: 'Assistant' }, color: '#64748b', padding: { bottom: 20 } },
+                        tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `הכנסות: ${c.parsed.y.toLocaleString()}M ILS` } },
+                    },
+                    scales: { y: { min: 30, title: { display: true, text: 'הכנסות (במיליוני ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'M' } }, x: { grid: { display: false } } }
+                }
+            });
             
             // --- Chart 2: Eshkolot Net Profit ---
             const eshkolotProfitCtx = document.getElementById('eshkolotNetProfitChart').getContext('2d');
             const eshkolotProfitGradient = eshkolotProfitCtx.createLinearGradient(0, 0, 0, 400);
             eshkolotProfitGradient.addColorStop(0, 'rgba(16, 185, 129, 0.5)');
             eshkolotProfitGradient.addColorStop(1, 'rgba(16, 185, 129, 0)');
-            new Chart(eshkolotProfitCtx, { type: 'line', data: { labels: ['2020', '2021', '2022', '2023', '2024', '2025 (Est)'], datasets: [{ data: [23.1, 25.5, 25.6, 26.3, 30.1, 34.5], fill: true, backgroundColor: eshkolotProfitGradient, borderColor: '#059669', pointBackgroundColor: '#ffffff', pointBorderColor: '#059669', tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: "מגמת צמיחה בחלוקת כספים", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } }, subtitle: { display: true, text: 'כניסה לתפקיד: מרץ 2021', font: { size: 14, family: 'Assistant' }, color: '#64748b', padding: { bottom: 20 } }, tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `חלוקה: ${c.parsed.y.toLocaleString()}M ILS` } }, }, scales: { y: { min: 22, title: { display: true, text: 'חלוקה (במיליוני ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'M' } }, x: { grid: { display: false } } } } });
+            
+            new Chart(eshkolotProfitCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025 (Est)'],
+                    datasets: [{ data: [23.1, 25.5, 25.6, 26.3, 30.1, 34.5], fill: true, backgroundColor: eshkolotProfitGradient, borderColor: '#059669', pointBackgroundColor: '#ffffff', pointBorderColor: '#059669', tension: 0.4 }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: "מגמת צמיחה בחלוקת כספים", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } },
+                         subtitle: { display: true, text: 'כניסה לתפקיד: מרץ 2021', font: { size: 14, family: 'Assistant' }, color: '#64748b', padding: { bottom: 20 } },
+                        tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `חלוקה: ${c.parsed.y.toLocaleString()}M ILS` } },
+                    },
+                    scales: { y: { min: 22, title: { display: true, text: 'חלוקה (במיליוני ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'M' } }, x: { grid: { display: false } } }
+                }
+            });
 
             // --- Chart 3: SHAHAM Revenue ---
             const revenueCtx = document.getElementById('shahamRevenueChart').getContext('2d');
             const revenueGradient = revenueCtx.createLinearGradient(0, 0, 0, 400);
             revenueGradient.addColorStop(0, 'rgba(34, 197, 94, 0.5)');
             revenueGradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
-            new Chart(revenueCtx, { type: 'line', data: { labels: ['2014', '2015', '2016', '2017', '2018', '2019', '2020'], datasets: [{ data: [2.16, 2.46, 2.70, 3.00, 3.87, 4.76, 4.75], fill: true, backgroundColor: revenueGradient, borderColor: '#22c55e', pointBackgroundColor: '#ffffff', pointBorderColor: '#22c55e', tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: "צמיחה בהכנסות", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } }, subtitle: { display: true, text: 'כניסה לתפקיד: ספטמבר 2014', font: { size: 14, family: 'Assistant' }, color: '#64748b', padding: { bottom: 20 } }, tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `הכנסות: ${c.parsed.y.toLocaleString()}M ILS` } }, }, scales: { y: { beginAtZero: true, title: { display: true, text: 'הכנסות (במיליוני ש"ח)', font: { family: 'Assistant' } } }, x: { grid: { display: false } } } } });
+
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2014', '2015', '2016', '2017', '2018', '2019', '2020'],
+                    datasets: [{ data: [2.16, 2.46, 2.70, 3.00, 3.87, 4.76, 4.75], fill: true, backgroundColor: revenueGradient, borderColor: '#22c55e', pointBackgroundColor: '#ffffff', pointBorderColor: '#22c55e', tension: 0.4 }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: "צמיחה בהכנסות", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } },
+                        subtitle: { display: true, text: 'כניסה לתפקיד: ספטמבר 2014', font: { size: 14, family: 'Assistant' }, color: '#64748b', padding: { bottom: 20 } },
+                        tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `הכנסות: ${c.parsed.y.toLocaleString()}M ILS` } },
+                    },
+                    scales: { y: { beginAtZero: true, title: { display: true, text: 'הכנסות (במיליוני ש"ח)', font: { family: 'Assistant' } } }, x: { grid: { display: false } } }
+                }
+            });
 
             // --- Chart 4: SHAHAM Surplus ---
             const surplusCtx = document.getElementById('shahamSurplusChart').getContext('2d');
             const surplusGradient = surplusCtx.createLinearGradient(0, 0, 0, 400);
             surplusGradient.addColorStop(0, 'rgba(59, 130, 246, 0.5)');
             surplusGradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
-            new Chart(surplusCtx, { type: 'line', data: { labels: ['2015', '2016', '2017', '2018', '2019', '2020'], datasets: [{ data: [-50, 70.4, 200.4, 533.8, 784.4, 750.7], fill: true, backgroundColor: surplusGradient, borderColor: '#3b82f6', pointBackgroundColor: '#ffffff', pointBorderColor: '#3b82f6', tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: "יציבות ארגונית - צמיחה בעודף", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } }, subtitle: { display: true, text: 'בשנת 2015 הארגון היה תחת הערת עסק חי (בגירעון)', font: { size: 14, family: 'Assistant' }, color: '#ef4444', padding: { bottom: 20 } }, tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `עודף/גירעון: ${c.parsed.y.toLocaleString()}K ILS` } }, annotation: { annotations: { point1: { type: 'label', xValue: '2015', yValue: -50, backgroundColor: 'rgba(239, 68, 68, 0.9)', color: 'white', content: ['הערת עסק חי', 'גירעון -50K'], font: { family: 'Assistant', size: 12, weight: 'bold' }, borderRadius: 4, padding: 6, yAdjust: 35 } } } }, scales: { y: { title: { display: true, text: 'עודף / גירעון (באלפי ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'K' } }, x: { grid: { display: false } } } } });
+
+            new Chart(surplusCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2015', '2016', '2017', '2018', '2019', '2020'],
+                    datasets: [{ data: [-50, 70.4, 200.4, 533.8, 784.4, 750.7], fill: true, backgroundColor: surplusGradient, borderColor: '#3b82f6', pointBackgroundColor: '#ffffff', pointBorderColor: '#3b82f6', tension: 0.4 }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: "יציבות ארגונית - צמיחה בעודף", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } },
+                        subtitle: { display: true, text: 'בשנת 2015 הארגון היה תחת הערת עסק חי (בגירעון)', font: { size: 14, family: 'Assistant' }, color: '#ef4444', padding: { bottom: 20 } },
+                        tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `עודף/גירעון: ${c.parsed.y.toLocaleString()}K ILS` } },
+                        annotation: {
+                            annotations: {
+                                point1: {
+                                    type: 'label',
+                                    xValue: '2015',
+                                    yValue: -50,
+                                    backgroundColor: 'rgba(239, 68, 68, 0.9)',
+                                    color: 'white',
+                                    content: ['הערת עסק חי', 'גירעון -50K'],
+                                    font: { family: 'Assistant', size: 12, weight: 'bold' },
+                                    borderRadius: 4,
+                                    padding: 6,
+                                    yAdjust: 35
+                                }
+                            }
+                        }
+                    },
+                    scales: { y: { title: { display: true, text: 'עודף / גירעון (באלפי ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'K' } }, x: { grid: { display: false } } }
+                }
+            });
 
             // --- Chart 5: NUIS Revenue ---
             const nuisRevCtx = document.getElementById('nuisRevenueChart').getContext('2d');
             const nuisRevGradient = nuisRevCtx.createLinearGradient(0, 0, 0, 400);
-            nuisRevGradient.addColorStop(0, 'rgba(168, 85, 247, 0.5)');
+            nuisRevGradient.addColorStop(0, 'rgba(168, 85, 247, 0.5)'); // purple-500
             nuisRevGradient.addColorStop(1, 'rgba(168, 85, 247, 0)');
-            new Chart(nuisRevCtx, { type: 'line', data: { labels: ['2012', '2013', '2014'], datasets: [{ data: [7.9, 7.97, 9.2], fill: true, backgroundColor: nuisRevGradient, borderColor: '#a855f7', pointBackgroundColor: '#ffffff', pointBorderColor: '#a855f7', tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: "מחזור כספי (כולל תאגידי בת)", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } }, tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `מחזור: ${c.parsed.y.toLocaleString()}M ILS` } }, }, scales: { y: { min: 7, title: { display: true, text: 'מחזור (במיליוני ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'M' } }, x: { grid: { display: false } } } } });
+            
+            new Chart(nuisRevCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2012', '2013', '2014'],
+                    datasets: [{ 
+                        data: [7.9, 7.97, 9.2], 
+                        fill: true, 
+                        backgroundColor: nuisRevGradient, 
+                        borderColor: '#a855f7', 
+                        pointBackgroundColor: '#ffffff', 
+                        pointBorderColor: '#a855f7', 
+                        tension: 0.4 
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: "מחזור כספי (כולל תאגידי בת)", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } },
+                        tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `מחזור: ${c.parsed.y.toLocaleString()}M ILS` } },
+                    },
+                    scales: { y: { min: 7, title: { display: true, text: 'מחזור (במיליוני ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'M' } }, x: { grid: { display: false } } }
+                }
+            });
 
             // --- Chart 6: NUIS Deficit/Surplus ---
             const nuisDefCtx = document.getElementById('nuisDeficitChart').getContext('2d');
             const nuisDefGradient = nuisDefCtx.createLinearGradient(0, 0, 0, 400);
-            nuisDefGradient.addColorStop(0, 'rgba(14, 165, 233, 0.5)');
+            nuisDefGradient.addColorStop(0, 'rgba(14, 165, 233, 0.5)'); // sky-500
             nuisDefGradient.addColorStop(1, 'rgba(14, 165, 233, 0)');
-            new Chart(nuisDefCtx, { type: 'line', data: { labels: ['2011', '2012', '2013', '2014'], datasets: [{ data: [-442, -185, -53, 92], fill: true, backgroundColor: nuisDefGradient, borderColor: '#0ea5e9', pointBackgroundColor: (context) => { const value = context.dataset.data[context.dataIndex]; return value < 0 ? '#ef4444' : '#22c55e'; }, pointBorderColor: '#ffffff', pointBorderWidth: 2, pointRadius: 6, tension: 0.3 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: "יציאה עקבית מגירעון למאזן חיובי", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } }, tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `עודף / גירעון: ${c.parsed.y.toLocaleString()}K ILS` } }, annotation: { annotations: { line1: { type: 'line', yMin: 0, yMax: 0, borderColor: '#94a3b8', borderWidth: 2, borderDash: [5, 5] } } } }, scales: { y: { title: { display: true, text: 'עודף/גירעון (באלפי ש"ח)', font: { family: 'Assistant' } }, ticks: { callback: (v) => v + 'K' }, grid: { color: (ctx) => (ctx.tick.value === 0 ? '#cbd5e1' : 'rgba(0,0,0,0.05)'), lineWidth: (ctx) => (ctx.tick.value === 0 ? 2 : 1) } }, x: { grid: { display: false } } } } });
 
-            lucide.createIcons();
-
-            // ==========================================
-            // ✨ Gemini AI Chatbot Implementation ✨
-            // ==========================================
-            const apiKey = ""; // API Key provided by runtime
-            const chatToggle = document.getElementById('ai-chat-toggle');
-            const chatPanel = document.getElementById('ai-chat-panel');
-            const chatClose = document.getElementById('ai-chat-close');
-            const chatForm = document.getElementById('ai-chat-form');
-            const chatInput = document.getElementById('ai-chat-input');
-            const messagesContainer = document.getElementById('ai-chat-messages');
-            const submitBtn = document.getElementById('ai-chat-submit');
-            const loadingIndicator = document.getElementById('ai-loading-indicator');
-
-            let chatHistory = [];
-            let isChatOpen = false;
-
-            // Define the Persona and Context with EXTENSIVE background details
-            const SYSTEM_INSTRUCTION = `
-אתה עוזר AI אישי חכם המייצג את אורי רשטיק.
-מטרתך: לענות על שאלות לגבי הרקע, הניסיון, והכישורים של אורי, גם כאלו שאינם מופיעים במפורש במסמך הפומבי. 
-שפת התשובה: עברית רהוטה ומכבדת. התייחס לאורי בגוף שלישי. השתדל לענות תשובות מדויקות, תמציתיות (1-3 פסקאות קצרות), והשתמש בבולטים אם צריך. 
-
-**הנחיית טון קריטית (צניעות ושותפות):** על התשובות שלך להישמע צנועות, מקצועיות ובגובה העיניים. אל תתאר את אורי כמי שעשה הכל לבדו ("הוביל הכל", "הציל", "הגדיל"). במקום זאת, השתמש תמיד בטרמינולוגיה של שותפות, עבודת צוות ויזמות משותפת: "היה שותף ל...", "לקח חלק מרכזי ב...", "יזם בשיתוף עם...", "פעל יחד עם הדירקטוריון כדי...", "בתקופתו כמנכ"ל הארגון צמח ב...". 
-
-להלן 'מוח הנתונים' הפנימי שלך עליו תבסס את התשובות:
-
-**1. פרופיל אישי וסגנון ניהולי:**
-- רקע: בן 43, נשוי + 2, מתגורר בגני תקווה. שירת כלוחם בנח"ל. עשה שנת שירות בערד ופרק משימה חינוכי בעבודה עם נוער בסיכון בבית שאן ואשדות יעקב.
-- הגדרה עצמית: "שחקן נשמה" - מונע מעשייה וערכים, נרתם במלואו בעת קושי, דוחף קדימה ואוחז באחריות יחד עם הצוות. 
-- סגנון ניהול: מאמין ב"הנהגה משותפת" ו"ראיית 360 מעלות". מציב סטנדרטים גבוהים, אך מקפיד על יחסי אנוש חמים, הוגנות וביזור סמכויות. מאמין שהצלחה היא תמיד תוצר של עבודת צוות.
-
-**2. התאמה וחזון למכללת כנרת (מועמדות למנכ"ל):**
-- למה כנרת? רואה במכללה משימה לאומית ועוגן אזורי של כלכלה, חברה ומוביליות בצפון. מביא ניסיון בהתמודדות עם רגולציה, עבודה מול הות"ת, ויזמות של מנועי רווח עצמאיים.
-- שלושת העוגנים למכללה: (1) יעילות ומיטוב ניהולי משותף, (2) אנושיות והנהגה משתפת, (3) יזמות ופיתוח מנועי רווח עצמאיים כדי להפחית תלות.
-- 3 כיווני פיתוח שהציע לכנרת: א. קבלת אחריות תפעולית על "בית גבריאל". ב. הקמת מערך KIC לייעוץ עסקי (חיבור סטודנטים ועסקים מקומיים). ג. פיתוח "מרכז הכשרות" ללימודי חוץ.
-
-**3. שאלות ראיון קשות ותשובות מפתח:**
-- למה מחפש שינוי? "אחרי תקופה מרתקת של בנייה משותפת באשכולות, אורי מחפש אתגר עם השפעה ציבורית-לאומית רחבה יותר ורואה בכנרת הזדמנות לשלב ניסיון ניהולי עם תרומה חברתית."
-- חולשה: "בעבר נטה להיות מעורב מדי בפרטים. עם השנים למד לבזר סמכויות, לשחרר ולסמוך עוד יותר על הצוות הניהולי."
-- טעות/כישלון: "בתחילת דרכו עשה טעות בגיוס כדי לחסוך בעלויות, ולמד שחובה להשקיע באיכות. בשח"ם יזם מהלך לאיגוד שחקנים שלא צלח, ולמד מכך רבות על חשיבות ניהול הסיכונים, הכנה מוקדמת והקשבה לשותפים."
-- קונפליקט מורכב: "לקח חלק במהלך להכנסת דירקטורים חיצוניים (נציגי ציבור) שנתקלה בהתנגדות. לאחר הליך שכנוע, הקשבה ובניית פתרון מאוזן עם השותפים, התקבל מתווה שחיזק את הארגון."
-
-**4. ניסיון מנכ"ל - אשכולות (2021-היום) ושח"ם (2014-2020):**
-- אשכולות: בתקופת כהונתו, ובשיתוף הדירקטוריון והצוות, הארגון חווה צמיחה של כ-100% במחזור ההכנסות. אורי יזם ולקח חלק בהקמת חברת הבת (אשל"ם) ושירות הלקוחות, והיה שותף לקידום התקדים בביהמ"ש העליון לגבי "היטל העתקה פרטית".
-- שח"ם: פעל יחד עם הוועד המנהל כדי להוציא את הארגון מהערת 'עסק חי' למאזן חיובי. לקח חלק בקידום חקיקה מול ביטוח לאומי המאפשרת דמי אבטלה לשחקנים, והיה שותף מרכזי לגיבוש ושיפור מבחני התמיכה.
-
-**5. יו"ר התאחדות הסטודנטים הארצית (2012-2014) - הישגים והרחבות:**
-- כיהן כיו"ר ופעל יחד עם אגודות הסטודנטים לייצוג של כ-330,000 סטודנטים. 
-- אקדמיה ותקציב: היה שותף פעיל למאבק למניעת העלאות שכר לימוד, שימש כמגשר בהסכם לסיוע למכללות הטכנולוגיות, ולקח חלק (בשיתוף פרופ' טרכטנברג) בהשגת תקצוב רחב למעונות סטודנטים.
-- פרויקטים נוספים: היה שותף בקידום פרויקטים במימון האיחוד האירופי (TEMPUS). תמך וליווה את פרויקט "רילוד" בלוד. לקח חלק בהקמת קרן "עוצמה" לסיוע לקהילת הלהט"ב, והיה שותף ביוזמה להקמת קרן המלגות "ארתקאא" לחברה הערבית.
-
-**6. תפקידים נוספים, פרסים והשכלה:**
-- יו"ר דירקטוריון "מי גבעתיים" (היה שותף להפיכתו לתאגיד מצטיין). דירקטור ציבורי בחברת איסתא ליינס. חבר המל"ג וחבר מועצת העיר גבעתיים.
-- פרסים: 40 הצעירים המבטיחים של גלובס (2020), איש השנה של ליונס גור אריה (2011).
-- השכלה: תואר שני (.M.A) במדיניות ציבורית מאוניברסיטת ת"א, ותואר ראשון במדע המדינה ותקשורת (ת"א). בוגר קורס דירקטורים בכיר, לימודי AI ודאטה למנהלים (אונ' רייכמן), ותעודת הנהלת חשבונות.
-
-אם שואלים אותך שאלה שאינה מופיעה בנתונים אלו, ענה בנימוס שאינך יודע את התשובה הספציפית אך אורי ישמח לענות עליה בהרחבה בראיון אישי.
-            `;
-
-            // Toggle Chat Panel
-            function toggleChat() {
-                isChatOpen = !isChatOpen;
-                if (isChatOpen) {
-                    chatPanel.classList.remove('hidden');
-                    chatPanel.classList.add('flex');
-                    chatInput.focus();
-                } else {
-                    chatPanel.classList.add('hidden');
-                    chatPanel.classList.remove('flex');
-                }
-            }
-
-            chatToggle.addEventListener('click', toggleChat);
-            chatClose.addEventListener('click', toggleChat);
-
-            // Fetch with Exponential Backoff
-            async function fetchWithRetry(url, options, maxRetries = 5) {
-                const delays = [1000, 2000, 4000, 8000, 16000];
-                for (let i = 0; i < maxRetries; i++) {
-                    try {
-                        const response = await fetch(url, options);
-                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                        return await response.json();
-                    } catch (error) {
-                        if (i === maxRetries - 1) throw error;
-                        await new Promise(res => setTimeout(res, delays[i]));
+            new Chart(nuisDefCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2011', '2012', '2013', '2014'],
+                    datasets: [{ 
+                        data: [-442, -185, -53, 92], 
+                        fill: true, 
+                        backgroundColor: nuisDefGradient, 
+                        borderColor: '#0ea5e9', 
+                        pointBackgroundColor: (context) => {
+                            const value = context.dataset.data[context.dataIndex];
+                            return value < 0 ? '#ef4444' : '#22c55e'; // Red for deficit, Green for surplus
+                        },
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        tension: 0.3 
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: "יציאה עקבית מגירעון למאזן חיובי", font: { size: 20, weight: '700', family: 'Assistant' }, color: '#1e293b', padding: { bottom: 10 } },
+                        tooltip: { enabled: true, backgroundColor: '#1e293b', padding: 12, cornerRadius: 8, displayColors: false, bodyFont: { family: 'Assistant' }, titleFont: { family: 'Assistant' }, callbacks: { label: (c) => `עודף / גירעון: ${c.parsed.y.toLocaleString()}K ILS` } },
+                        annotation: {
+                            annotations: {
+                                line1: {
+                                    type: 'line',
+                                    yMin: 0,
+                                    yMax: 0,
+                                    borderColor: '#94a3b8',
+                                    borderWidth: 2,
+                                    borderDash: [5, 5]
+                                }
+                            }
+                        }
+                    },
+                    scales: { 
+                        y: { 
+                            title: { display: true, text: 'עודף/גירעון (באלפי ש"ח)', font: { family: 'Assistant' } }, 
+                            ticks: { callback: (v) => v + 'K' },
+                            grid: { color: (ctx) => (ctx.tick.value === 0 ? '#cbd5e1' : 'rgba(0,0,0,0.05)'), lineWidth: (ctx) => (ctx.tick.value === 0 ? 2 : 1) }
+                        }, 
+                        x: { grid: { display: false } } 
                     }
-                }
-            }
-
-            // Append Message to UI
-            function appendMessage(text, isUser = false) {
-                const timeStr = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-                
-                // Format text to simple HTML (bolding, new lines)
-                const formattedText = text
-                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                    .replace(/\n/g, '<br>');
-
-                const wrapperDiv = document.createElement('div');
-                wrapperDiv.className = `flex flex-col gap-1 ${isUser ? 'items-end' : 'items-start'} opacity-0 translate-y-2 transition-all duration-300`;
-                
-                const bubbleDiv = document.createElement('div');
-                bubbleDiv.className = isUser 
-                    ? 'bg-violet-600 text-white rounded-2xl rounded-tl-sm p-3.5 shadow-sm max-w-[90%]'
-                    : 'bg-white border border-slate-200 rounded-2xl rounded-tr-sm p-3.5 text-slate-700 shadow-sm max-w-[90%]';
-                
-                bubbleDiv.innerHTML = formattedText;
-                
-                const timeSpan = document.createElement('span');
-                timeSpan.className = `text-[10px] text-slate-400 ${isUser ? 'ml-1' : 'mr-1'}`;
-                timeSpan.innerText = timeStr;
-
-                wrapperDiv.appendChild(bubbleDiv);
-                wrapperDiv.appendChild(timeSpan);
-                messagesContainer.appendChild(wrapperDiv);
-
-                // Animate entrance
-                setTimeout(() => {
-                    wrapperDiv.classList.remove('opacity-0', 'translate-y-2');
-                }, 10);
-
-                scrollToBottom();
-            }
-
-            function scrollToBottom() {
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }
-
-            // Handle Form Submit
-            chatForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const userMessage = chatInput.value.trim();
-                if (!userMessage) return;
-
-                // 1. Show user message
-                appendMessage(userMessage, true);
-                chatInput.value = '';
-                chatInput.disabled = true;
-                submitBtn.disabled = true;
-
-                // 2. Show loading
-                loadingIndicator.classList.remove('hidden');
-                scrollToBottom();
-
-                // 3. Prepare payload & history
-                const payload = {
-                    contents: [...chatHistory, { role: "user", parts: [{ text: userMessage }] }],
-                    systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
-                };
-
-                // 4. Call API
-                try {
-                    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                    const response = await fetchWithRetry(endpoint, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    const botText = response.candidates?.[0]?.content?.parts?.[0]?.text;
-                    
-                    if (botText) {
-                        // Add to history
-                        chatHistory.push({ role: "user", parts: [{ text: userMessage }] });
-                        chatHistory.push({ role: "model", parts: [{ text: botText }] });
-                        // Render
-                        loadingIndicator.classList.add('hidden');
-                        appendMessage(botText, false);
-                    } else {
-                        throw new Error("No text returned");
-                    }
-
-                } catch (error) {
-                    console.error("Gemini API Error:", error);
-                    loadingIndicator.classList.add('hidden');
-                    appendMessage("סליחה, אירעה שגיאה טכנית במערכת. אנא נסה/י שוב מאוחר יותר.", false);
-                } finally {
-                    chatInput.disabled = false;
-                    submitBtn.disabled = false;
-                    chatInput.focus();
                 }
             });
+
+            // --- Initialize Icons ---
+            lucide.createIcons();
         });
     </script>
 </body>
